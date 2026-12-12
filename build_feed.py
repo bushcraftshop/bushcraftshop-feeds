@@ -363,7 +363,7 @@ def openai_rows(products, variants, feed_root, clearance_ids):
                 "condition": "new",
                 "is_eligible_search": True,
                 "accepts_returns": True,
-                "return_deadline_in_days": 14,
+                "return_deadline_in_days": 30,
                 "return_policy": RETURN_POLICY_URL,
             }
             if old > price:
