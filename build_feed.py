@@ -205,6 +205,23 @@ def variant_item(v, default_item, product_id):
     return "".join(parts)
 
 
+def margin_label(v):
+    """custom_label_0 voor Google Ads: brutomarge zonder btw = (verkoop excl - inkoop) / verkoop excl.
+    Grenzen (besluit 20-12-2026): laag < 35%, midden 35-50%, hoog >= 50%."""
+    try:
+        pe, pc = float(v.get("priceExcl") or 0), float(v.get("priceCost") or 0)
+    except (TypeError, ValueError):
+        return "marge-onbekend"
+    if pe <= 0 or pc <= 0:
+        return "marge-onbekend"
+    m = (pe - pc) / pe
+    return "marge-laag" if m < 0.35 else ("marge-midden" if m < 0.50 else "marge-hoog")
+
+
+def label_xml(v):
+    return f"<g:custom_label_0>{margin_label(v)}</g:custom_label_0>"
+
+
 def write_rss(path, title, items):
     with open(path, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="utf-8"?>\n')
@@ -242,7 +259,7 @@ def build(products, variants, feed_root):
             grp = f"<g:item_group_id>{p['id']}</g:item_group_id><title>{escape(title)}</title>"
             if sz:
                 grp += f"<g:size>{escape(sz)}</g:size>"
-            supplemental.append(f"<item><g:id>{vid}</g:id>{grp}{rich}</item>")
+            supplemental.append(f"<item><g:id>{vid}</g:id>{grp}{rich}{label_xml(default_v)}</item>")
             for v in vs:
                 if v["id"] == vid:
                     continue
@@ -250,9 +267,9 @@ def build(products, variants, feed_root):
                 stats["extra_variants"] += 1
                 if v.get("stockTracking") != "enabled" or (v.get("stockLevel") or 0) > 0:
                     stats["extra_in_stock"] += 1
-                supplemental.append(f"<item><g:id>{v['id']}</g:id>{rich}</item>")
+                supplemental.append(f"<item><g:id>{v['id']}</g:id>{rich}{label_xml(v)}</item>")
         else:
-            supplemental.append(f"<item><g:id>{vid}</g:id>{rich}</item>")
+            supplemental.append(f"<item><g:id>{vid}</g:id>{rich}{label_xml(default_v)}</item>")
     return supplemental, extra, stats
 
 
@@ -413,7 +430,7 @@ def main():
         sys.exit("LIGHTSPEED_API_KEY en LIGHTSPEED_API_SECRET ontbreken (GitHub Secrets).")
     products = fetch_all("/products.json", "products", "id,isVisible,description,content,supplier")
     variants = fetch_all("/variants.json", "variants",
-                         "id,isDefault,product,title,stockLevel,stockTracking,priceIncl,oldPriceIncl,ean,articleCode")
+                         "id,isDefault,product,title,stockLevel,stockTracking,priceIncl,oldPriceIncl,ean,articleCode,priceExcl,priceCost")
     feed_root = fetch_feed()
     supplemental, extra, stats = build(products, variants, feed_root)
     if stats["products"] < 500:
