@@ -219,7 +219,34 @@ def margin_label(v):
 
 
 def label_xml(v):
-    return f"<g:custom_label_0>{margin_label(v)}</g:custom_label_0>"
+    return f"<g:custom_label_0>{margin_label(v)}</g:custom_label_0>" + gtin_xml(v)
+
+
+# Extra GTIN's (besluit Erik 21-12-2026): oude/nieuwe of distributeurs-EAN's die in QLS als
+# tweede barcode staan, per Lightspeed-variant-ID in extra_gtins.json. De aanvullende bron
+# vervangt het gtin-veld van de primaire feed, dus de huidige Lightspeed-EAN gaat altijd mee.
+_EXTRA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "extra_gtins.json")
+try:
+    with open(_EXTRA_PATH, encoding="utf-8") as _f:
+        EXTRA_GTINS = {k: v["extra"] for k, v in json.load(_f).items()}
+except FileNotFoundError:
+    EXTRA_GTINS = {}
+
+
+def gtin_xml(v):
+    extra = EXTRA_GTINS.get(str(v.get("id")))
+    ean = (v.get("ean") or "").strip()
+    if not extra or not VALID_EAN.match(ean):
+        return ""
+    codes, seen = [], set()
+    for c in [ean] + list(extra):
+        c = c.strip()
+        if VALID_EAN.match(c) and c.lstrip("0") not in seen:
+            seen.add(c.lstrip("0"))
+            codes.append(c)
+    if len(codes) < 2:
+        return ""
+    return "".join(f"<g:gtin>{c}</g:gtin>" for c in codes)
 
 
 def write_rss(path, title, items):
