@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "17 22 * * *" # dagelijks rond 23:17 Nederlandse wintertijd (00:17 zomertijd), vóór de nachtelijke ophaalronde van ChatGPT
   workflow_dispatch:
+  push: # direct publiceren als llms.txt of de bouwscripts wijzigen
+    branches: [main]
+    paths:
+      - "site/llms.txt"
+      - "build_feed.py"
+      - "build_markdown.py"
+      - ".github/workflows/feed.yml"
 
 permissions:
   contents: read
@@ -27,6 +34,11 @@ jobs:
           LIGHTSPEED_API_KEY: ${{ secrets.LIGHTSPEED_API_KEY }}
           LIGHTSPEED_API_SECRET: ${{ secrets.LIGHTSPEED_API_SECRET }}
         run: python build_feed.py
+      - name: Markdown-versies van belangrijke pagina's bouwen
+        continue-on-error: true # een fout hier mag de feeds niet tegenhouden
+        run: |
+          pip install --quiet markdownify==1.2.3 beautifulsoup4==4.12.3
+          python build_markdown.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

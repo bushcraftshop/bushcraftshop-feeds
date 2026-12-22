@@ -49,6 +49,21 @@ Belangrijke feiten:
 - [Bushcraft kleding bij koud en nat weer: het laagjessysteem](https://www.bushcraftshop.nl/blogs/nieuws-blog/bushcraft-tips-voor-kleding-bij-herfstweer/)
 - [Bushcraft in Nederland: waar mag het en waar begin je?](https://www.bushcraftshop.nl/blogs/nieuws-blog/bushcraft-in-nederland/)
 
+## Markdown-versies
+
+Dezelfde inhoud als de pagina's op de site, als platte Markdown-tekst. Elke nacht opnieuw opgebouwd, met de leverbare producten, prijzen en leverbaarheid van dat moment.
+
+- [Tentkachels en accessoires (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/tentkachels-accessoires.md)
+- [Firesteels (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/firesteels.md)
+- [Tarpen en toebehoren (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/tarpen-toebehoren.md)
+- [Hangmatten en toebehoren (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/hangmatten-toebehoren.md)
+- [Waterfilters (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/waterfilters.md)
+- [Wollen dekens, plaids en quilts (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/wollen-dekens-quilts.md)
+- [Vuur maken in de natuur: de basis (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/vuur-maken-in-de-natuur.md)
+- [Tarp kiezen (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/tarp-kiezen.md)
+- [Hangmat kiezen (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/hangmat-kiezen.md)
+- [Waterfilter kiezen (Markdown)](https://bushcraftshop.github.io/bushcraftshop-feeds/md/waterfilter-kiezen.md)
+
 ## Klantenservice
 
 - [Verzenden en retourneren](https://www.bushcraftshop.nl/service/shipping-returns/)
